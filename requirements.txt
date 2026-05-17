@@ -1,0 +1,27 @@
+# ── FastAPI backend ────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9      # required for UploadFile / File()
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# ── PDF extraction ─────────────────────────────────────────────────────────────
+pdfplumber>=0.10.0
+PyMuPDF>=1.23.0              # fallback PDF reader (fitz)
+
+# ── Data / export ──────────────────────────────────────────────────────────────
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# ── Streamlit frontend ─────────────────────────────────────────────────────────
+streamlit>=1.35.0
+requests>=2.31.0             # Streamlit → API calls
+
+# ── Optional OCR ───────────────────────────────────────────────────────────────
+pytesseract>=0.3.10
+Pillow>=10.0.0
+
+# ── IMPORTANT: python-multipart MUST be installed. ────────────────────────────
+# FastAPI silently fails to parse multipart/form-data (returning 0 files)
+# if this package is missing — even though no ImportError is raised.
+# Verify with: pip show python-multipart
